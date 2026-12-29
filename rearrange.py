@@ -1,9 +1,7 @@
-from music21 import * 
-from instruments import *
+from music21 import *  
 from heuristics import *
 from slidingFrame import *
-from scoreProcessing import *
-from scoreCleaning import*
+from scoreProcessing import * 
 import copy
 from fractions import Fraction 
 from bisect import bisect_left
