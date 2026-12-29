@@ -1,7 +1,6 @@
 """this file contains all the heuristics I will use to determine if a 
 line is worth keeping in the score or cutting"""
-from music21 import*
-from instruments import*
+from music21 import*  
 from math import log2
 from collections import Counter
 from slidingFrame import*
