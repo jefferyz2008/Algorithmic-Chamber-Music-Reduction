@@ -5,9 +5,7 @@ import subprocess
 from music21 import clef, converter, instrument, interval, key, meter, pitch, stream
 
 from rearrange import chamberMusicReduction
-
-MUSESCORE = Path("/Applications/MuseScore 4.app/Contents/MacOS/mscore")
-
+ 
 
 def load_original_score(path):
     path = Path(path)
@@ -172,7 +170,7 @@ def transpose_to_written_key(part, key):
         inst = instrument.Piano()
         part.insert(0, inst)
     inst.transposition = transposition
-    label = part.partName or "Piano"
+    label = part.partName or "part"
     part.partName = f"{label} in {sounding.name.replace('-', '♭').replace('#', '♯')}"
     inst.partName = part.partName
     return part
@@ -189,20 +187,4 @@ def make_piano_part(part, label):
     part.insert(0, piano)
 
 
-if __name__ == "__main__":
-    import time
-
-    name = "haydn671.mid"
-    original_score = load_original_score(
-        name.replace(".mid", ".musicxml") if Path(name.replace(".mid", ".musicxml")).exists() else name
-    )
-    start_time = time.perf_counter()
-    rearrange_score(
-        name.replace(".mid", ".musicxml") if Path(name.replace(".mid", ".musicxml")).exists() else name,
-        ["S", "A", "B"],
-        [],
-        ["C"] * len(original_score.parts),
-        start=0,
-        end=original_score.duration.quarterLength,
-    ).show()
-    print(time.perf_counter() - start_time)
+ 
